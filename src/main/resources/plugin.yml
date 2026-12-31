@@ -1,0 +1,14 @@
+name: MapGuard
+version: '${project.version}'
+main: com.zonesmp.mapguard.MapGuardPlugin
+api-version: '1.21'
+description: Protects the map; players can only break blocks they placed themselves.
+commands:
+  mapguard:
+    description: MapGuard admin commands
+    usage: /mapguard <bypass|reload|clear|info|setspawn>
+    aliases: [mg]
+permissions:
+  mapguard.admin:
+    description: Use /mapguard (bypass, reload, clear, info)
+    default: op

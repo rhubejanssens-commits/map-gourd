@@ -1,0 +1,94 @@
+# MapGuard - protects the map, players can only break what they placed themselves.
+
+# Prints to the console why a player was denied (use /mapguard reload after changing).
+debug: false
+
+# Worlds that are protected. Leave empty ([]) to protect every world.
+worlds: []
+
+# Players may build over loose map blocks (grass, ferns, snow layers, vines, water, lava, fire).
+# The map block is put back when the player's block is broken, removed or blown up.
+# Set to false to forbid building over anything that is not air.
+replace-map-blocks: true
+
+# Materials that are ALWAYS player blocks: anyone can break them, even when MapGuard lost track of
+# who placed them (after a crash, a reset, or when an admin placed them in bypass).
+# Only list things players place themselves, never map blocks.
+player-materials:
+  - COBWEB
+
+# Do blocks that players break drop items?
+drop-items: true
+
+# Only these materials may be placed by players. Empty = everything may be placed.
+# Example: [COBWEB, OAK_PLANKS, COBBLESTONE]
+# Buckets (water, lava) are not blocks and are controlled by allow-lava below.
+placeable-materials: []
+
+# Can players place lava with a bucket?
+allow-lava: true
+
+# Players cannot place blocks, cobwebs or liquids above this height (Y).
+# Set it to the top of your arena so nobody can build on or under the spawn island.
+# 320 = off (that is the world's build limit).
+max-build-y: 320
+
+# Spawn protection. Don't edit by hand: stand on spawn and run /mapguard setspawn <radius>
+spawn-protection:
+  world: ""
+  zone: []
+
+# Extra areas where players cannot place anything. One cuboid per line: x1,y1,z1,x2,y2,z2
+# Example (a block of 20x20 under the spawn island):
+#   no-build-zones:
+#     - "100,60,100,120,200,120"
+no-build-zones: []
+
+# Liquids that were not placed by a player never spread (keeps map water/lava as it is).
+# While an admin is in /mapguard bypass, liquids flow normally so you can build waterfalls.
+freeze-map-liquids: true
+
+# Explosions (TNT, crystals, creepers) only destroy blocks placed by players.
+protect-from-explosions: true
+
+# Pistons (redstone):
+#   smart = pistons work, but only move blocks that players placed. Map blocks are never moved or crushed.
+#   block = pistons are disabled in protected worlds.
+pistons: smart
+
+# Item frames, paintings and armor stands cannot be broken or changed.
+protect-entities: true
+
+# Remove all player-placed blocks when the server stops, so the map is clean again.
+clear-on-shutdown: true
+
+# Automatic clean-up: removes ALL player-placed blocks every X minutes, a few thousand per tick,
+# so the server does not lag. This replaces plugins that reset the whole arena (RegionReset).
+auto-clear:
+  enabled: false
+  interval-minutes: 10
+  warn-seconds: [60, 10]
+  blocks-per-tick: 2000
+
+# Player-placed blocks that disappear on their own after X seconds. 0 or missing = never.
+# Materials: COBWEB, WATER, LAVA, any block name.
+auto-remove:
+  COBWEB: 0
+  WATER: 0
+
+messages:
+  cannot-break: "&cYou can't break the map!"
+  cannot-place: "&cYou can't place that here!"
+  cannot-pickup: "&cYou can only pick up water you placed yourself!"
+  cannot-lava: "&cLava is not allowed!"
+  no-build-here: "&cYou can't build here!"
+  bypass-on: "&aBypass enabled. You can now edit the map. Blocks you place count as map."
+  bypass-off: "&cBypass disabled."
+  reloaded: "&aConfig reloaded."
+  cleared: "&aRemoving &e{count} &aplayer-placed blocks over the next few seconds."
+  info: "&7Tracked player-placed blocks: &f{count}"
+  auto-clear-warning: "&6&lARENA CLEAN &eplayer-placed blocks are removed in &f{seconds}s&e!"
+  auto-clear-done: "&aThe arena has been cleaned!"
+  usage: "&7Usage: &f/mapguard bypass &7| &f/mapguard reload &7| &f/mapguard clear &7| &f/mapguard info &7| &f/mapguard setspawn <radius>"
+  no-permission: "&cYou don't have permission to do that."
+  only-player: "&cOnly players can do this."
